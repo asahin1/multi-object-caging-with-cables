@@ -14,13 +14,19 @@ authors = [
 ]
 dependencies = [
     "numpy",
-    "gurobipy",
+    "gurobipy==13.0",
     "PyYAML==6.0.2",
     "networkx",
 ]
+
+[project.optional-dependencies]
+test = ["pytest"]
 
 [project.scripts]
 m-mocp = "m_mocp.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
